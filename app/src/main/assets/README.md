@@ -9,7 +9,7 @@ confirming that the model, board target and hash are correct.
 ```text
 DIS_WMDLB25FKA0960_v601_blueEncrypt.bin
 DIS_WMDLB25FKA0960_v601_speed.bin
-DIS_v601_v4_Lighting_BLE_v13_SingleColorFix_blueEncrypt.bin
+DIS_v601_v4_Lighting_BLE_v14_Settings_blueEncrypt.bin
 MZ3_30_original.bin
 MZ3_30_speed.bin
 MZ3_30_speed_toggle.bin
@@ -37,7 +37,7 @@ CZ90_DIS_v1323_stock.bin
 CZ90_DIS_v1323_speed.bin
 NZMIX_DIS_v314_displayv4.bin
 NZMIX_DIS_v314_stock.bin
-NZMIX_DIS_Zeus_PurpleStrobe.bin
+NZMIX_DIS_StandbyPinkBreathingBoost.bin
 F90M_DIS_v2_5_11_speed.bin
 F90M_DIS_v2_5_11_stock.bin
 ```
@@ -136,12 +136,12 @@ still read the exact filenames above from this directory.
 
 The removed boot-animation packages are intentionally not included.
 
-The MZMIX2024 lighting button uses `DIS_v601_v4_Lighting_BLE_v13_SingleColorFix_blueEncrypt.bin`
-(392968 bytes; SHA-256 `58ff2b11bd4efca6be15529f1f828cbf10e952f47a1343f65156444c5ab32dbb`).
+The MZMIX2024 lighting button uses `DIS_v601_v4_Lighting_BLE_v14_Settings_blueEncrypt.bin`
+(392968 bytes; SHA-256 `17aa57aea3f6c1460d5287d249ea969ec3fc9bc8e2cbdb861e5659959077669a`).
 It keeps rainbow mode, alternates running-light colors globally, and supports a
 1–10 Hz strobe rate for P, running-light, and power-trigger effects.
 Power-trigger single-color modes use the selected primary color for every
-running-light marker.
+running-light marker. Version 14 adds lighting settings.
 
 F7 v2 enables the display fix: ON removes the 25 km/h cap and OFF applies it
 before unit conversion. It starts off, uses RAM only, and resets to off on every
@@ -208,8 +208,8 @@ The speed image is a third-party display-unlock upload and is labeled
 MZMIX2024 lighting image.
 
 The `NZMIX` manual firmware profile includes the user-supplied V1.3.14 stock
-image and two third-party images from Zeus. The app offers the Zeus uploads as
-separate options under “其他固件”.
+image, a V1.3.14 display image from Zeus, and a standby pink breathing boost
+image from 无糖红茶. The app offers them separately under “其他固件”.
 
 ```text
 NZMIX_DIS_v314_displayv4.bin (102408 bytes)
@@ -221,13 +221,13 @@ NZMIX_DIS_v314_stock.bin (102408 bytes)
   Source: nzmix.仪表控制器.V1.3.14.bin
   SHA-256: 3ac421aebd2fadc6026a8daa559b51108f7b76c91d9940c55c7da5866c98d380
 
-NZMIX_DIS_Zeus_PurpleStrobe.bin (102408 bytes)
-  Source: nz加速紫色爆闪解25.bin, uploaded by Zeus
-  SHA-256: 6066979f355701cf663248c2269c828cb62013d2e1369154fe588c48b19c8747
+NZMIX_DIS_StandbyPinkBreathingBoost.bin (102408 bytes)
+  Source: NZMIX_待机粉色呼吸加速爆闪.bin, supplied by 无糖红茶
+  SHA-256: 7287da3945068174fffd3726e9ca8cf05af7c2dac1401d26117a123197cb0206
 ```
 
 The app verifies each file's size and SHA-256 before writing. The V1.3.14 stock
-image and the new Zeus upload await on-vehicle validation.
+image and the new image supplied by 无糖红茶 await on-vehicle validation.
 
 The manual `F90M / 老款 FZMix` profile offers V2.5.11 stock recovery and a
 third-party speed image. Both files are bundled as supplied.
