@@ -37,7 +37,9 @@ CZ90_DIS_v1323_stock.bin
 CZ90_DIS_v1323_speed.bin
 NZMIX_DIS_v314_displayv4.bin
 NZMIX_DIS_v314_stock.bin
+NZMIX_DIS_Zeus_PurpleStrobe.bin
 F90M_DIS_v2_5_11_speed.bin
+F90M_DIS_v2_5_11_stock.bin
 ```
 
 The SHA-256 constants used by the application are defined in
@@ -205,8 +207,9 @@ The speed image is a third-party display-unlock upload and is labeled
 “第三方用户上传固件” in the app. Cz90 has no built-in TFT, voltage-display or
 MZMIX2024 lighting image.
 
-The `NZMIX` manual firmware profile includes the V1.3.14 display image from
-Zeus and the V1.3.14 stock image supplied by the user. Both files are bundled as supplied.
+The `NZMIX` manual firmware profile includes the user-supplied V1.3.14 stock
+image and two third-party images from Zeus. The app offers the Zeus uploads as
+separate options under “其他固件”.
 
 ```text
 NZMIX_DIS_v314_displayv4.bin (102408 bytes)
@@ -217,18 +220,30 @@ NZMIX_DIS_v314_displayv4.bin (102408 bytes)
 NZMIX_DIS_v314_stock.bin (102408 bytes)
   Source: nzmix.仪表控制器.V1.3.14.bin
   SHA-256: 3ac421aebd2fadc6026a8daa559b51108f7b76c91d9940c55c7da5866c98d380
+
+NZMIX_DIS_Zeus_PurpleStrobe.bin (102408 bytes)
+  Source: nz加速紫色爆闪解25.bin, uploaded by Zeus
+  SHA-256: 6066979f355701cf663248c2269c828cb62013d2e1369154fe588c48b19c8747
 ```
 
-The profile is manually selected. The app verifies each file's size and
-SHA-256 before writing. The V1.3.14 stock image awaits on-vehicle validation.
+The app verifies each file's size and SHA-256 before writing. The V1.3.14 stock
+image and the new Zeus upload await on-vehicle validation.
 
-The manual `F90M / 老款 FZMix` profile includes the third-party speed firmware
-provided as `F90M_DIS_V2_5_11.bin`. It is bundled byte-for-byte under the name
-`F90M_DIS_v2_5_11_speed.bin` (103688 bytes; SHA-256
-`a55c25797249abb41282b1095c1d096d46562d8d8e8e663c3e4d99c56ea9a12c`). No
-matching stock DIS image was provided, so the profile has no built-in stock
-restore option. Container checksum validation passed, but target-board and OTA
-compatibility have not been confirmed by a vehicle flash.
+The manual `F90M / 老款 FZMix` profile offers V2.5.11 stock recovery and a
+third-party speed image. Both files are bundled as supplied.
+
+```text
+F90M_DIS_v2_5_11_stock.bin (103688 bytes)
+  Source: f90m.仪表控制器.V2.5.11.BIN
+  SHA-256: f81b55eac73154d1d172dd04fd499adad5d2af99d95bb5639476117db5721e17
+
+F90M_DIS_v2_5_11_speed.bin (103688 bytes)
+  Source: F90M_DIS_V2_5_11.bin
+  SHA-256: a55c25797249abb41282b1095c1d096d46562d8d8e8e663c3e4d99c56ea9a12c
+```
+
+The speed image passed container checksum validation. On-vehicle validation
+of both images is pending.
 
 
 The MZMIX2024 TFT v341 POWER panel v17 package is exposed only for the MZMIX2024
