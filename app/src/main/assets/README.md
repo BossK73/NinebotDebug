@@ -234,7 +234,7 @@ NZMIX_DIS_ThirdParty_PurpleStrobe.bin (102408 bytes)
 The app verifies each file's size and SHA-256 before writing. The V1.3.14 stock
 image and the third-party upload await on-vehicle validation.
 
-The manual `F90M / 老款 FZMix` profile offers V2.5.11 stock recovery and a
+The manual `F90M / Fz110 / 老款 FZMix` profile offers V2.5.11 stock recovery and a
 third-party speed image. Both files are bundled as supplied.
 
 ```text
@@ -249,6 +249,9 @@ F90M_DIS_v2_5_11_speed.bin (103688 bytes)
 
 The speed image passed container checksum validation. On-vehicle validation
 of both images is pending.
+
+The `Fz110` vehicle (code `N9DP`) auto-selects this shared profile and
+reuses the two images above without duplicating them.
 
 
 The manually selected VZ MIX and MZ1 30 profiles use the supplied
