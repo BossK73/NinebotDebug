@@ -65,7 +65,7 @@ public final class VehicleHandshakeActivity extends Activity implements VehicleB
     private static final String FIRMWARE_F2Z_110MAX = "F2z 110 Max";
     private static final String FIRMWARE_CZ90 = "Cz90";
     private static final String FIRMWARE_NZMIX = "NZMIX";
-    private static final String FIRMWARE_F90M = "F90M / 老款 FZMix";
+    private static final String FIRMWARE_F90M = "F90M / Fz110 / 老款 FZMix";
     private static final String FIRMWARE_VZMIX = "VZ MIX";
     private static final String FIRMWARE_MZ1_30 = "MZ1 30";
     private static final String DIS_STOCK_ASSET =
@@ -922,7 +922,7 @@ public final class VehicleHandshakeActivity extends Activity implements VehicleB
                     : isNzMixProfile()
                     ? "DIS · NZMIX\n第三方显示固件 · V1.3.14"
                     : isF90mProfile()
-                    ? "DIS · F90M / 老款 FZMix\n解速固件 · v2.5.11"
+                    ? "DIS · F90M / Fz110 / 老款 FZMix\n解速固件 · v2.5.11"
                     : isVzMixProfile()
                     ? "DIS · VZ MIX v3.2.7\n解速固件\n第三方用户上传"
                     : isMz1Profile()
@@ -976,7 +976,7 @@ public final class VehicleHandshakeActivity extends Activity implements VehicleB
             disStockButton.setText(isNzMixProfile()
                     ? "DIS · NZMIX\n恢复原厂固件 · V1.3.14"
                     : isF90mProfile()
-                    ? "DIS · F90M / 老款 FZMix\n恢复原厂固件 · V2.5.11"
+                    ? "DIS · F90M / Fz110 / 老款 FZMix\n恢复原厂固件 · V2.5.11"
                     : isVzMixProfile()
                     ? "DIS · VZ MIX v3.2.7\n恢复原厂固件\n第三方用户上传"
                     : isMz1Profile()
@@ -991,8 +991,6 @@ public final class VehicleHandshakeActivity extends Activity implements VehicleB
         if (thirdPartyNoticeView != null) {
             thirdPartyNoticeView.setText(isMzMax2025Profile()
                     ? "拾贰提供候选固件 · 未经实车验证"
-                    : isF90mProfile()
-                    ? "第三方用户上传固件 · 暂无原厂固件"
                     : "第三方提供");
             thirdPartyNoticeView.setVisibility(
                     isThirdPartySpeedProfile() && !isNzMixProfile()
@@ -1054,7 +1052,7 @@ public final class VehicleHandshakeActivity extends Activity implements VehicleB
             return "MZ1 30 DIS v2.0.4";
         }
         if (isF90mProfile()) {
-            return "F90M / 老款 FZMix DIS v2.5.11";
+            return "F90M / Fz110 / 老款 FZMix DIS v2.5.11";
         }
         if (isNzMixProfile()) {
             return "NZMIX DIS V1.3.14";
@@ -1651,7 +1649,8 @@ public final class VehicleHandshakeActivity extends Activity implements VehicleB
             targetProfile = FIRMWARE_F2Z_110MAX;
         } else if ("0MDA".equals(code)) {
             targetProfile = FIRMWARE_CZ90;
-        } else if (VehicleModelCatalog.isF90mSerial(serial)) {
+        } else if ("N9DP".equals(code) || VehicleModelCatalog.isF90mSerial(serial)) {
+            // Fz110 and F90M share DIS v2.5.11 and its locked 128 B OTA profile.
             targetProfile = FIRMWARE_F90M;
         }
         if (targetProfile != null && !targetProfile.equals(selectedFirmware)) {
@@ -1905,7 +1904,9 @@ public final class VehicleHandshakeActivity extends Activity implements VehicleB
             case NZMIX_DIS_BOOST_SHA256:
                 return "NZMIX DIS " + NZMIX_DIS_BOOST_LABEL + "（第三方用户上传）";
             case F90M_DIS_STOCK_SHA256:
-                return "F90M DIS V2.5.11 原厂";
+                return "F90M / Fz110 / 老款 FZMix DIS V2.5.11 原厂";
+            case F90M_DIS_SPEED_SHA256:
+                return "F90M / Fz110 / 老款 FZMix DIS V2.5.11 解速";
             case VZMIX_DIS_STOCK_SHA256:
                 return "VZ MIX DIS v3.2.7 原厂（第三方用户上传）";
             case VZMIX_DIS_SPEED_SHA256:
@@ -1994,7 +1995,7 @@ public final class VehicleHandshakeActivity extends Activity implements VehicleB
                 + (isNzMixProfile()
                 ? "NZMIX DIS V1.3.14 原厂固件由用户提供，尚未进行实车刷写验证。\n\n"
                 : isF90mProfile()
-                ? "F90M / 老款 FZMix DIS V2.5.11 原厂固件由用户提供，尚未进行实车刷写验证。\n\n"
+                ? "F90M / Fz110 / 老款 FZMix DIS V2.5.11 原厂固件由用户提供，尚未进行实车刷写验证。\n\n"
                 : isMmax110Mk2Profile()
                 ? "MMax110MK2 DIS 原厂固件由用户提供，尚未进行实车刷写验证。\n\n"
                 : (isVzMixProfile() || isMz1Profile())
@@ -2081,7 +2082,7 @@ public final class VehicleHandshakeActivity extends Activity implements VehicleB
                 + "写入前请确认车辆与 NZMIX DIS 目标一致。\n\n"
                 + "写入期间保持车辆上电，不要锁车或断开蓝牙。"
                 : f90m
-                ? "目标：F90M / 老款 FZMix DIS v2.5.11\n\n"
+                ? "目标：F90M / Fz110 / 老款 FZMix DIS v2.5.11\n\n"
                 + "第三方用户上传的速度解锁固件。固件封装校验通过，但具体车型、目标板兼容性及实车刷写结果尚未确认。\n"
                 + "写入前请确认车辆 DIS 型号与此固件相符。\n\n"
                 + "写入期间保持车辆上电，不要锁车或断开蓝牙。"
@@ -2100,7 +2101,7 @@ public final class VehicleHandshakeActivity extends Activity implements VehicleB
                         : nzmix
                         ? "确认写入 NZMIX V1.3.14 显示固件"
                         : f90m
-                        ? "确认写入 F90M / 老款 FZMix 速度固件"
+                        ? "确认写入 F90M / Fz110 / 老款 FZMix 速度固件"
                         : (vzmix || mz1)
                         ? "确认写入 " + selectedFirmware + " " + thirdPartySpeedLabel
                         : "确认写入速度解锁固件")
