@@ -314,6 +314,7 @@ public final class VehicleHandshakeActivity extends Activity implements VehicleB
             LightingProtocol.defaultState(LightingProtocol.RUNNING)
     };
     private byte[] selectedDisFirmware;
+    private boolean selectedDisFirmwareF2zLightingOnly;
     private byte[] selectedTftFirmware;
     private String selectedDisFirmwareName = "";
     private String selectedTftFirmwareName = "";
@@ -1752,6 +1753,7 @@ public final class VehicleHandshakeActivity extends Activity implements VehicleB
             return;
         }
         selectedDisFirmware = entry.bytes;
+        selectedDisFirmwareF2zLightingOnly = true;
         selectedDisFirmwareName = entry.name;
         selectedDisFirmwareSha256 = entry.sha256;
         updateCustomFirmwareInfo();
@@ -1814,6 +1816,7 @@ public final class VehicleHandshakeActivity extends Activity implements VehicleB
                         selectedTftFirmwareSha256 = sha256;
                     } else {
                         selectedDisFirmware = firmware;
+                        selectedDisFirmwareF2zLightingOnly = false;
                         selectedDisFirmwareName = displayName;
                         selectedDisFirmwareSha256 = sha256;
                     }
@@ -1852,6 +1855,13 @@ public final class VehicleHandshakeActivity extends Activity implements VehicleB
         String name = tft ? selectedTftFirmwareName : selectedDisFirmwareName;
         if (firmware == null) {
             status(tft ? "请先选择 TFT 固件文件。" : "请先选择 DIS 固件文件。");
+            return;
+        }
+        boolean f2zLightingPackage = !tft
+                && (selectedDisFirmwareF2zLightingOnly
+                || (name != null && name.startsWith("F2Z110MAX_DIS2401_")));
+        if (f2zLightingPackage && !isF2z110MaxProfile()) {
+            status("F2Z DIS 2401 灯效包仅适用于 F2z 110 Max，已阻止写入。");
             return;
         }
         String target = tft ? "TFT 显示屏" : "DIS 仪表控制器";
