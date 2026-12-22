@@ -72,11 +72,11 @@ app/src/main/java/com/reawork/tftpatcher/VehicleModelCatalog.java
 ## 当前版本
 
 ```text
-versionCode 85
-versionName 2.9.1
+versionCode 86
+versionName 2.9.2
 ```
 
-2.9.1 更新 MZMIX2024 配套菜单固件，新增 VZ MIX、MZ1 30 固件和故障风格开屏动画。
+2.9.2 新增 Fz110 适配及 F2z 110 Max 灯效工具，更新 MZMIX2024 TFT，修复 F90M 固件传输。
 
 ### 开屏寻犬通知
 
